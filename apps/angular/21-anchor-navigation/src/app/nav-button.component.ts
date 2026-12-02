@@ -1,10 +1,14 @@
 /* eslint-disable @angular-eslint/component-selector */
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'nav-button',
+  imports: [RouterLink],
   template: `
-    <a [href]="href()">
+    <a
+      [routerLink]="href().startsWith('/') ? href() : []"
+      [fragment]="href().startsWith('/') ? undefined : href()">
       <ng-content />
     </a>
   `,
@@ -14,5 +18,5 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   },
 })
 export class NavButtonComponent {
-  href = input('');
+  href = input<string>('');
 }
